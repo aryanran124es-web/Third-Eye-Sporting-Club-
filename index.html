@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Third Eye Sporting Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body { margin:0; font-family:'Montserrat',sans-serif; background:#FFDAB9; color:#000; overflow-x:hidden; position:relative; }
+.floating-bg { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:hidden; }
+.floating-bg img { position:absolute; width:50px; opacity:0.15; animation:float 20s linear infinite; }
+@keyframes float { 0% { transform: translateY(0) translateX(0); } 50% { transform: translateY(50vh) translateX(50px); } 100% { transform: translateY(-50vh) translateX(-50px); } }
+header { padding:30px 15px; text-align:center; background:#FF8C00; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3); z-index:1; position:relative; color:#fff; }
+header h1 { margin:0; font-size:2.8rem; letter-spacing:2px; }
+header p { margin-top:6px; font-size:1.1rem; opacity:0.9; color:#fff; }
+.official-btn { position:fixed; bottom:20px; right:20px; padding:4px 6px; background:#FFA500; color:#000; font-weight:bold; border:none; border-radius:4px; cursor:pointer; font-size:0.7rem; z-index:2; transition: all 0.3s ease; }
+.official-btn:hover { transform: scale(1.1); box-shadow: 0 0 10px #FFA500; }
+section { max-width:400px; margin:30px auto; background:#FF8C00; color:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3); z-index:1; position:relative; }
+section h2 { text-align:center; margin-top:0; color:#fff; }
+input, button { width:100%; padding:10px; margin:8px 0 15px; border-radius:6px; border:none; }
+input { background: rgba(255,255,255,0.2); color:#000; }
+input::placeholder { color: rgba(0,0,0,0.7); }
+button { background:#FFA500; color:#000; font-size:1rem; font-weight:bold; cursor:pointer; transition: all 0.3s ease; }
+button:hover { transform: scale(1.05); box-shadow: 0 0 10px #FFA500; }
+#registered-teams { max-width:900px; margin:40px auto; background:#FF8C00; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3); z-index:1; position:relative; color:#fff; }
+.team-block { background: rgba(255,165,0,0.2); padding:10px; margin-bottom:10px; border-radius:6px; }
+.team-block:hover { background: rgba(255,165,0,0.35); }
+#hostDashboard { display:none; max-width:900px; margin:40px auto; background:#FF8C00; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3); z-index:2; position:relative; color:#fff; }
+.host-team { background: rgba(255,165,0,0.2); padding:10px; margin-bottom:10px; border-radius:6px; }
+.delete-btn { background:red; color:#fff; width:auto; padding:5px 10px; border-radius:5px; cursor:pointer; float:right; }
+@media (max-width:500px){ section{ width:90%; } #registered-teams, #hostDashboard{ width:95%; } }
+</style>
+</head>
+<body>
+<div class="floating-bg">
+<img src="https://img.icons8.com/emoji/48/cricket-bat-and-ball.png" style="top:10%; left:5%; animation-duration:25s;">
+<img src="https://img.icons8.com/emoji/48/soccer-ball.png" style="top:30%; left:80%; animation-duration:30s;">
+<img src="https://img.icons8.com/emoji/48/baseball.png" style="top:70%; left:20%; animation-duration:28s;">
+<img src="https://img.icons8.com/emoji/48/basketball.png" style="top:50%; left:60%; animation-duration:22s;">
+</div>
+
+<header>
+<h1>Third Eye Sporting Club</h1>
+<p>Welcome to the Official Club Website</p>
+<p style="margin-top:6px; font-size:1rem; opacity:0.85;">Basuhan Chak, Gorai, Sewapuri, Varanasi</p>
+<p style="margin-top:6px; font-size:1rem; opacity:0.9;">Helpline No: <strong>9918007569</strong></p>
+<p style="margin-top:6px; font-size:0.95rem; opacity:0.9;">Note:</p>
+<p style="margin-top:2px; font-size:0.95rem; opacity:0.9;">1. Entry fee is rupee 0</p>
+<p style="margin-top:2px; font-size:0.95rem; opacity:0.9;">2. Wining prize is rupee 25000</p>
+</header>
+
+<button class="official-btn" onclick="hostLogin()">Official Login</button>
+
+<section>
+<h2>Team Registration</h2>
+<form id="teamRegistrationForm">
+<label>Team Name</label>
+<input type="text" id="teamName" placeholder="Enter team name" required />
+<label>Captain Mobile No.</label>
+<input type="tel" id="captainMob" placeholder="Enter mobile number" required />
+<label>Captain Password (6 digit)</label>
+<input type="password" id="captainPass" placeholder="6 digit password" minlength="6" maxlength="6" required />
+<h3>Playing 11</h3>
+<input type="text" id="player1" placeholder="Player 1 (C)" required />
+<input type="text" id="player2" placeholder="Player 2 (VC)" required />
+<input type="text" id="player3" placeholder="Player 3" required />
+<input type="text" id="player4" placeholder="Player 4" required />
+<input type="text" id="player5" placeholder="Player 5" required />
+<input type="text" id="player6" placeholder="Player 6" required />
+<input type="text" id="player7" placeholder="Player 7" required />
+<input type="text" id="player8" placeholder="Player 8" required />
+<input type="text" id="player9" placeholder="Player 9" required />
+<input type="text" id="player10" placeholder="Player 10" required />
+<input type="text" id="player11" placeholder="Player 11" required />
+<label>Substitute Player</label>
+<input type="text" id="subPlayer" placeholder="Substitute Player" required />
+<button type="submit">Save Team</button>
+</form>
+</section>
+
+<section>
+<h2>Edit Team</h2>
+<form id="editTeamForm">
+<label>Captain Mobile No.</label>
+<input type="tel" id="editCaptainMob" placeholder="Enter mobile number" required />
+<label>Team Password</label>
+<input type="password" id="editCaptainPass" placeholder="Enter password" required />
+<button type="submit">Load Team</button>
+</form>
+<form id="editLoadedTeamForm" style="display:none; margin-top:15px;">
+<label>Team Name</label>
+<input type="text" id="editTeamName" required />
+<h3>Playing 11</h3>
+<input type="text" id="editPlayer1" placeholder="Player 1 (C)" required />
+<input type="text" id="editPlayer2" placeholder="Player 2 (VC)" required />
+<input type="text" id="editPlayer3" placeholder="Player 3" required />
+<input type="text" id="editPlayer4" placeholder="Player 4" required />
+<input type="text" id="editPlayer5" placeholder="Player 5" required />
+<input type="text" id="editPlayer6" placeholder="Player 6" required />
+<input type="text" id="editPlayer7" placeholder="Player 7" required />
+<input type="text" id="editPlayer8" placeholder="Player 8" required />
+<input type="text" id="editPlayer9" placeholder="Player 9" required />
+<input type="text" id="editPlayer10" placeholder="Player 10" required />
+<input type="text" id="editPlayer11" placeholder="Player 11" required />
+<label>Substitute Player</label>
+<input type="text" id="editSubPlayer" placeholder="Substitute Player" required />
+<button type="submit">Save Changes</button>
+</form>
+</section>
+
+<section id="registered-teams">
+<h2>Registered Teams</h2>
+<div id="teamsList"></div>
+</section>
+
+<section id="hostDashboard">
+<h2>Host Dashboard</h2>
+<div id="hostTeams"></div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+const firebaseConfig = {
+apiKey: "AIzaSyCLMzORDYlrYmNNTVzNptHz8NtNP4W3nRg",
+authDomain: "third-eye-sporting-club-605d8.firebaseapp.com",
+databaseURL: "https://third-eye-sporting-club-605d8-default-rtdb.firebaseio.com",
+projectId: "third-eye-sporting-club-605d8",
+storageBucket: "third-eye-sporting-club-605d8.firebasestorage.app",
+messagingSenderId: "458919992153",
+appId: "1:458919992153:web:4247737f3914a4e7510a48"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const teamsRef = db.ref('teams');
+
+document.getElementById('teamRegistrationForm').addEventListener('submit', function(e){
+ e.preventDefault();
+ const teamData = {
+   teamName: document.getElementById('teamName').value,
+   captain: document.getElementById('captainMob').value,
+   password: document.getElementById('captainPass').value,
+   players: [
+     document.getElementById('player1').value,
+     document.getElementById('player2').value,
+     document.getElementById('player3').value,
+     document.getElementById('player4').value,
+     document.getElementById('player5').value,
+     document.getElementById('player6').value,
+     document.getElementById('player7').value,
+     document.getElementById('player8').value,
+     document.getElementById('player9').value,
+     document.getElementById('player10').value,
+     document.getElementById('player11').value
+   ],
+   substitute: document.getElementById('subPlayer').value
+ };
+ teamsRef.push(teamData);
+ alert('Team Registered Successfully!');
+ this.reset();
+});
+
+teamsRef.on('value', snapshot => {
+ const teamsListDiv = document.getElementById('teamsList');
+ teamsListDiv.innerHTML = '';
+ let serial = 1;
+ snapshot.forEach(child => {
+   const team = child.val();
+   const block = document.createElement('div');
+   block.className = 'team-block';
+   block.innerHTML = `<strong>${serial}. Team Name:</strong> ${team.teamName}<br><strong>Captain:</strong> ${team.captain}<br><strong>Playing 11:</strong> ${team.players.join(', ')}<br><strong>Substitute:</strong> ${team.substitute}`;
+   teamsListDiv.appendChild(block);
+   serial++;
+ });
+});
+
+function hostLogin(){
+ const password = prompt('Enter host password:');
+ if(password === '1357'){
+   document.getElementById('hostDashboard').style.display='block';
+   alert('Host login successful!');
+   teamsRef.on('value', snapshot => {
+     const hostDiv = document.getElementById('hostTeams');
+     hostDiv.innerHTML='';
+     snapshot.forEach(child => {
+       const team = child.val();
+       const key = child.key;
+       const tdiv = document.createElement('div');
+       tdiv.className='host-team';
+       tdiv.innerHTML=`<strong>Team:</strong> ${team.teamName} | <strong>Captain:</strong> ${team.captain} | <strong>Mob No:</strong> ${team.captain} | <strong>Password:</strong> ${team.password} <button class='delete-btn' onclick='deleteTeam(\"${key}\")'>Delete</button>`;
+       hostDiv.appendChild(tdiv);
+     });
+   });
+ } else {
+   alert('Wrong password!');
+ }
+}
+
+function deleteTeam(key){
+ if(confirm('Are you sure to delete this team?')){
+   teamsRef.child(key).remove();
+ }
+}
+</script>
+</body>
+</html>
